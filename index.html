@@ -678,7 +678,7 @@ const NOFIG={therapy:'Illinois does not publish pay or openings for art therapis
  prodasst:'Counted in more than one group, so no figures are shown.'};
 /* Careers whose technical side falls in the national Advanced Manufacturing cluster */
 const ADVMFG=['indus','proto','print3d'];
-/* Skill tag that crosses industries: social media and digital content */
+/* Careers that use social media and digital content: shown as a skill on the card and found by search */
 const SOCIAL=['social','creator','motion','editor','videog','multim','digpub','vj','commph','vprod','retouch','gd'];
 const catsOf=r=>[r.cat,...(ALSO[r.id]||[])],pathOf=r=>CATS[r.cat].p,pathsOf=r=>[...new Set(catsOf(r).map(c=>CATS[c].p))];
 
@@ -1039,7 +1039,7 @@ function renderTrack(){
   $$('#progGrid .pick').forEach(b=>b.onclick=()=>{toggle(S.programs,b.dataset.id);changed();});}
 
 /* ================= render: roles ================= */
-let rolePath='ALL',roleCat='ALL',roleQ='',roleStage='',roleInd=true,roleMine=false,roleSocial=false;const openPaths=new Set(),FIRST=6;
+let rolePath='ALL',roleCat='ALL',roleQ='',roleStage='',roleInd=true,roleMine=false;const openPaths=new Set(),FIRST=6;
 function renderRoleFilters(){
   const opt=(v,on,n)=>`<option value="${v}"${on?' selected':''}>${n}</option>`,count=f=>ROLES.filter(f).length;
   const chip=(k,on,n)=>`<button class="chipf" data-${k}="1" aria-pressed="${on}">${n}</button>`;
@@ -1049,24 +1049,24 @@ function renderRoleFilters(){
    <div class="fsel"><label for="roleCatSel">Career field</label><select class="sel" id="roleCatSel">${opt('ALL',roleCat==='ALL','All fields')}${rolePath==='ALL'?paths.map(([k,v])=>`<optgroup label="${esc(v.n)}">${fieldsOf(k)}</optgroup>`).join(''):fieldsOf(rolePath)}</select></div>
    <div class="fsel"><label for="roleStage">Career stage</label><select class="sel" id="roleStage">${opt('',!roleStage,'Any stage')}${Object.entries(STAGES).map(([k,v])=>opt(k,roleStage===k,v)).join('')}</select></div>
    <div class="fsel"><label for="roleQ">Search</label><input class="search" id="roleQ" type="search" value="${esc(roleQ)}"></div>
-   <div class="frow" role="group" aria-label="Narrow the list">${canNarrow()?chip('ind',roleInd,'Only careers in my industries'):''}${chip('social',roleSocial,'Social media and digital content')}${S.roles.length?chip('mine',roleMine,'My picks'):''}</div>`;
+   ${canNarrow()||S.roles.length?`<div class="frow" role="group" aria-label="Narrow the list">${canNarrow()?chip('ind',roleInd,'Only careers in my industries'):''}${S.roles.length?chip('mine',roleMine,'My picks'):''}</div>`:''}`;
   const redraw=sel=>{renderRoleFilters();renderRoles();const e=$(sel,$('#roleFilters'));if(e)e.focus({preventScroll:true});};
   $('#rolePathSel').onchange=e=>{rolePath=e.target.value;if(roleCat!=='ALL'&&rolePath!=='ALL'&&CATS[roleCat].p!==rolePath)roleCat='ALL';redraw('#rolePathSel');};
   $('#roleCatSel').onchange=e=>{roleCat=e.target.value;redraw('#roleCatSel');};
   $('#roleStage').onchange=e=>{roleStage=e.target.value;renderRoles();};
   $('#roleQ').oninput=e=>{roleQ=e.target.value;renderRoles();};
   const on=(k,f)=>{const b=$(`#roleFilters [data-${k}]`);if(b)b.onclick=()=>{f();redraw(`[data-${k}]`);};};
-  on('ind',()=>roleInd=!roleInd);on('social',()=>roleSocial=!roleSocial);on('mine',()=>roleMine=!roleMine);}
+  on('ind',()=>roleInd=!roleInd);on('mine',()=>roleMine=!roleMine);}
 function roleCard(r,shown){const m=indsOf(r.id).filter(i=>S.industries.includes(i.id)).length,also=pathsOf(r).filter(p=>p!==shown);
   return`<button class="pick" data-id="${r.id}" aria-pressed="${S.roles.includes(r.id)}"><span class="tick" aria-hidden="true">✓</span><span class="id"><i style="--catc:${CATS[r.cat].c}"></i>${CATS[r.cat].n}</span><h4>${esc(r.name)}</h4><p>${esc(r.desc)}</p><span class="edu"><b>Usual preparation:</b> ${esc(r.edu)}</span>${also.length?`<span class="edu"><b>Also fits:</b> ${also.map(p=>esc(PATHS[p].n)).join('; ')}</span>`:''}${ADVMFG.includes(r.id)?'<span class="edu"><b>Technical side:</b> Advanced Manufacturing (national cluster)</span>':''}<span class="meta"><span class="tagc st">Stage: ${STAGES[r.stage]}</span><span class="tagc">${PREPS[r.prep]}</span>${SOCIAL.includes(r.id)?'<span class="tagc">Skill: social media and digital content</span>':''}${m?`<span class="tagc match">In ${m} of your industries</span>`:''}</span>${figs(r)}</button>`;}
 function renderRoles(){
   if(!S.roles.length)roleMine=false;
   const q=roleQ.trim().toLowerCase(),limit=roleInd&&canNarrow()&&!roleMine;
-  const base=ROLES.filter(r=>(rolePath==='ALL'||pathsOf(r).includes(rolePath))&&(roleCat==='ALL'||catsOf(r).includes(roleCat))&&(!roleMine||S.roles.includes(r.id))&&(!roleSocial||SOCIAL.includes(r.id))&&(!roleStage||r.stage===roleStage)&&(!q||(r.name+' '+r.desc+' '+catsOf(r).map(c=>CATS[c].n).join(' ')+' '+pathsOf(r).map(p=>PATHS[p].n).join(' ')+(SOCIAL.includes(r.id)?' social media digital content':'')).toLowerCase().includes(q)));
+  const base=ROLES.filter(r=>(rolePath==='ALL'||pathsOf(r).includes(rolePath))&&(roleCat==='ALL'||catsOf(r).includes(roleCat))&&(!roleMine||S.roles.includes(r.id))&&(!roleStage||r.stage===roleStage)&&(!q||(r.name+' '+r.desc+' '+catsOf(r).map(c=>CATS[c].n).join(' ')+' '+pathsOf(r).map(p=>PATHS[p].n).join(' ')+(SOCIAL.includes(r.id)?' social media and digital content':'')).toLowerCase().includes(q)));
   const list=limit?base.filter(r=>inMyInds(r.id)):base,hid=base.length-list.length;
   /* one pathway or field chosen: show it as one group. Otherwise each career shows once, under its main pathway. */
   const one=roleCat!=='ALL'?CATS[roleCat].p:rolePath!=='ALL'?rolePath:null;
-  const short=!one&&!q&&!roleMine&&!roleSocial&&!roleStage;
+  const short=!one&&!q&&!roleMine&&!roleStage;
   $('#roleGrid').innerHTML=(list.length?Object.entries(PATHS).map(([k,v])=>{const L=list.filter(r=>one?one===k:pathOf(r)===k);if(!L.length)return'';
     const cut=short&&!openPaths.has(k)&&L.length>FIRST+1?L.filter((r,i)=>i<FIRST||S.roles.includes(r.id)):L;
     return`<h3 class="path-h">${esc(v.n)}<small>Official name: ${esc(v.cl)} cluster, ${esc(v.sub)} sub-cluster. ${L.length} career${L.length>1?'s':''}.</small></h3>${v.mv?`<p class="mv"><b>At Moraine Valley:</b> ${v.mv}</p>`:''}<div class="grid">${cut.map(r=>roleCard(r,k)).join('')}</div>${cut.length<L.length?`<p class="plinks"><button class="btn ghost small" data-open="${k}">Show ${L.length-cut.length} more in ${esc(v.n)}</button></p>`:''}`;}).join(''):hid?`<div class="empty">${hid>1?`These ${hid} careers aren’t`:'This career isn’t'} common in the industries you chose, but you can still pick ${hid>1?'them':'it'}. <button class="btn ghost small" id="roleAll">${hid>1?`Show all ${hid}`:'Show it'}</button></div>`:`<div class="empty">No careers match. Clear the search or change the filters.</div>`)+

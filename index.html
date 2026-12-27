@@ -222,7 +222,7 @@ section.mod:first-child{border-top:0;padding-top:12px}
 .opt[aria-pressed="true"]{border-color:var(--k);background:color-mix(in srgb,var(--k) 10%,var(--surface));box-shadow:inset 0 -3px 0 var(--k)}
 .form2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 18px;max-width:46em;margin-bottom:18px}
 .checks{display:flex;flex-wrap:wrap;gap:8px}
-.duo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:18px 0}.duo .callout{margin:0;max-width:none}
+.duo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:18px 0}.duo .callout{margin:0;max-width:none}.labs{margin:0 0 16px}.labs p{margin:4px 0 0}.labs ul{margin:8px 0 6px;padding-left:20px}.labs li{margin:3px 0}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 .clash{border:2px solid var(--red);border-radius:12px;background:var(--surface);padding:12px 16px;margin:0 0 18px;max-width:46em;font-size:15.5px}
 .clash p{margin:0}.clash p+p{margin-top:10px}.clash b{color:var(--red)}.clash a{color:var(--navy);font-weight:700}
@@ -407,7 +407,7 @@ footer p{margin:0 0 .6em}
     <div class="recs" id="certRecs"></div>
     <div id="certGroups"></div>
     <p class="plinks" id="certLinks"></p>
-    <div class="callout"><strong>Vinyl cutters, laser cutters, and studio art:</strong> we found no industry certification for Silhouette, Cricut, Glowforge, or xTool machines, or for painting, drawing, sculpture, ceramics, or printmaking. Bambu Lab’s online 3D printing courses give a certificate of completion, not a certification. For this work, finished pieces in your portfolio matter most. Checked December 27, 2026.</div>
+    <div class="callout"><strong>Vinyl cutters, laser cutters, and studio art:</strong> we found no industry certification for Silhouette, Cricut, Glowforge, or xTool machines, or for painting, drawing, sculpture, ceramics, or printmaking. Bambu Lab’s online 3D printing courses give a certificate of completion, not a certification. For this work, finished pieces in your portfolio matter most. You can use cutters and 3D printers on campus in the <a href="https://mvcc-dad.weebly.com/facilities-equipment.html" target="_blank" rel="noopener">design lab</a>, if you’re in a design class, or in the library’s <a href="https://lib.morainevalley.edu/sms1/" target="_blank" rel="noopener">Student Maker Studio</a>, open to all students. Checked December 27, 2026.</div>
     <label class="ck" style="margin-top:18px;max-width:max-content"><input type="checkbox" id="certNone">I’m not planning any certifications for now</label>
     <div class="next-step"><a class="btn" href="#transfer">Next: 4-year degree</a></div>
   </section>
@@ -511,10 +511,21 @@ footer p{margin:0 0 .6em}
 /* Career pathways. n is this planner's own label. cl and sub are the official cluster and sub-cluster names in the
    National Career Clusters Framework (Advance CTE, 2024). mv = what Moraine Valley offers. */
 const AED='Arts, Entertainment, & Design';
+/* Where students can use equipment. The design lab is for students in a design class; the library's studio is for all students and staff. */
+const LABS=`<div class="duo labs"><div class="callout"><strong>Design lab: Digital Art/Design Studio, Room F216</strong><p>For students in a design class.</p><ul>
+<li><b>Computers and tablets:</b> Mac workstations, Wacom drawing tablets, iPads</li>
+<li><b>Photo and video:</b> digital cameras, photo booth, mobile video station</li>
+<li><b>Printing:</b> archival inkjet and color laser printers, scanner</li>
+<li><b>Cutting and pressing:</b> Glowforge laser cutter, vinyl cutters, heat press</li>
+<li><b>3D printing:</b> Bambu Lab 3D printer, in Room F252</li></ul><p><a href="https://mvcc-dad.weebly.com/facilities-equipment.html" target="_blank" rel="noopener">See all the design lab equipment</a></p></div>
+<div class="callout"><strong>Library: Student Maker Studio, Room L235</strong><p>For all students and staff, at any skill level. Machines and materials are free.</p><ul>
+<li><b>3D printing:</b> several 3D printers, one with multicolor printing</li>
+<li><b>Cutting:</b> Cricut cutter and laser cutter</li>
+<li><b>Printing:</b> sublimation printer, for fabric and blank items</li></ul><p><a href="https://lib.morainevalley.edu/sms1/" target="_blank" rel="noopener">See the Student Maker Studio page</a></p></div></div>`;
 const PATHS={
  ED:{n:'Art Education',cl:'Education',sub:'Teaching, Training & Facilitation',mv:''},
  TH:{n:'Art Therapy',cl:'Healthcare & Human Services',sub:'Behavioral & Mental Health',mv:''},
- DD:{n:'Design & Digital Arts',cl:AED,sub:'Design & Digital Arts',mv:'Section 3 lists the design programs. For the technical side of product design and fabrication, the national framework has a separate Advanced Manufacturing cluster, and Moraine Valley has an <a href="https://www.morainevalley.edu/program/additive-manufacturing-specialist/" target="_blank" rel="noopener">Additive Manufacturing Specialist certificate</a> (9 credits). Students can also use the 3D printers, Cricut cutter, and laser cutter in the library’s <a href="https://lib.morainevalley.edu/sms1/" target="_blank" rel="noopener">Student Maker Studio</a> for free.'},
+ DD:{n:'Design & Digital Arts',cl:AED,sub:'Design & Digital Arts',mv:'Section 3 lists the design programs. For the technical side of product design and fabrication, the national framework has a separate Advanced Manufacturing cluster, and Moraine Valley has an <a href="https://www.morainevalley.edu/program/additive-manufacturing-specialist/" target="_blank" rel="noopener">Additive Manufacturing Specialist certificate</a> (9 credits).',labs:true},
  FT:{n:'Fashion, Textiles & Interiors',cl:AED,sub:'Fashion & Interiors',mv:'There is no credit program in fashion or interiors. BUS-155 Display & Visual Merchandising is the closest credit class, and drawing, design, and digital illustration classes help you build a portfolio.'},
  FA:{n:'Fine Arts',cl:AED,sub:'Fine Arts',mv:''},
  LS:{n:'Lighting, Sound & Production Technology',cl:AED,sub:'Lighting & Sound Technology',mv:'There is no credit program in lighting or sound. THE-125 Stagecraft covers backstage work, and MUS-113 Music Technology I covers digital recording.'},
@@ -1069,7 +1080,7 @@ function renderRoles(){
   const short=!one&&!q&&!roleMine&&!roleStage;
   $('#roleGrid').innerHTML=(list.length?Object.entries(PATHS).map(([k,v])=>{const L=list.filter(r=>one?one===k:pathOf(r)===k);if(!L.length)return'';
     const cut=short&&!openPaths.has(k)&&L.length>FIRST+1?L.filter((r,i)=>i<FIRST||S.roles.includes(r.id)):L;
-    return`<h3 class="path-h">${esc(v.n)}<small>Official name: ${esc(v.cl)} cluster, ${esc(v.sub)} sub-cluster. ${L.length} career${L.length>1?'s':''}.</small></h3>${v.mv?`<p class="mv"><b>At Moraine Valley:</b> ${v.mv}</p>`:''}<div class="grid">${cut.map(r=>roleCard(r,k)).join('')}</div>${cut.length<L.length?`<p class="plinks"><button class="btn ghost small" data-open="${k}">Show ${L.length-cut.length} more in ${esc(v.n)}</button></p>`:''}`;}).join(''):hid?`<div class="empty">${hid>1?`These ${hid} careers aren’t`:'This career isn’t'} common in the industries you chose, but you can still pick ${hid>1?'them':'it'}. <button class="btn ghost small" id="roleAll">${hid>1?`Show all ${hid}`:'Show it'}</button></div>`:`<div class="empty">No careers match. Clear the search or change the filters.</div>`)+
+    return`<h3 class="path-h">${esc(v.n)}<small>Official name: ${esc(v.cl)} cluster, ${esc(v.sub)} sub-cluster. ${L.length} career${L.length>1?'s':''}.</small></h3>${v.mv?`<p class="mv"><b>At Moraine Valley:</b> ${v.mv}</p>`:''}${v.labs?LABS:''}<div class="grid">${cut.map(r=>roleCard(r,k)).join('')}</div>${cut.length<L.length?`<p class="plinks"><button class="btn ghost small" data-open="${k}">Show ${L.length-cut.length} more in ${esc(v.n)}</button></p>`:''}`;}).join(''):hid?`<div class="empty">${hid>1?`These ${hid} careers aren’t`:'This career isn’t'} common in the industries you chose, but you can still pick ${hid>1?'them':'it'}. <button class="btn ghost small" id="roleAll">${hid>1?`Show all ${hid}`:'Show it'}</button></div>`:`<div class="empty">No careers match. Clear the search or change the filters.</div>`)+
     (hid&&list.length?`<p class="plinks">${hid} more career${hid>1?'s are':' is'} hidden because ${hid>1?'they aren’t':'it isn’t'} common in your industries. <button class="btn ghost small" id="roleAll">Show all careers</button></p>`:'');
   $('#roleCount').textContent=`${list.length} of ${ROLES.length} careers match.`;
   $$('#roleGrid [data-open]').forEach(b=>b.onclick=()=>{const k=b.dataset.open,had=new Set($$('#roleGrid .pick').map(x=>x.dataset.id));openPaths.add(k);renderRoles();const e=$$('#roleGrid .pick').find(x=>!had.has(x.dataset.id));if(e)e.focus({preventScroll:true});});
@@ -1218,7 +1229,7 @@ function advisorNotes(){
   if(sel.some(r=>pathOf(r)==='TP'))N.push(['info','You picked a theater career. Theater is a transfer major under the Associate in Arts, and THE-125 Stagecraft is the class to ask about first.']);
   if(sel.some(r=>pathOf(r)==='LS'))N.push(['info','You picked a lighting, sound, or live event career. Moraine Valley has no credit program for it. Ask about THE-125 Stagecraft and MUS-113 Music Technology I.']);
   if(sel.some(r=>pathOf(r)==='FT'))N.push(['info','You picked a fashion, textile, or interiors career. Moraine Valley has no credit program for it, so ask which transfer schools offer that major. BUS-155 Display & Visual Merchandising is the closest class here.']);
-  if(sel.some(r=>r.cat==='PD'))N.push(['info','You picked a product design or fabrication career. Ask about ART-118 Three-Dimensional Design, ART-150 Sculpture, the Additive Manufacturing Specialist certificate, and the library’s Student Maker Studio.']);
+  if(sel.some(r=>r.cat==='PD'))N.push(['info','You picked a product design or fabrication career. Ask about ART-118 Three-Dimensional Design, ART-150 Sculpture, and the Additive Manufacturing Specialist certificate. For laser cutting and 3D printing, students in a design class can use the design lab, and all students can use the library’s Student Maker Studio.']);
   if(S.work.includes('own')||S.work.includes('combo'))N.push(['','You’d like to work for yourself, at least part of the time. Ask which business classes would help you price, sell, and keep records.']);
   if(sel.some(r=>r.cat==='GA')&&S.track==='dad'&&!S.programs.includes('cgi'))N.push(['info','You picked a game or 3D career. Ask about Computer Graphics Imagery, which teaches 3D modeling, animation, and a game engine.']);
   if(otherProgs().length)N.push(['','Ask the program’s advisor about: '+otherProgs().map(p=>p.name).join(', ').replace(/\.$/,'')+'. If you combine it with an art track, check which classes count toward both.']);

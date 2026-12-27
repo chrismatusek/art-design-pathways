@@ -174,7 +174,7 @@ section.mod:first-child{border-top:0;padding-top:12px}
 .creds{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
 .cred{padding:18px}
 .cred .big{font:800 34px/1 var(--display);color:var(--k);margin:6px 0 2px}
-.cred .big small{font:400 14px var(--body);color:var(--ink-2)}
+.cred .big small{display:block;font:400 14px/1.4 var(--body);color:var(--ink-2);margin-top:4px}
 .cred a{font-size:14px;font-weight:700}
 .stack{display:flex;gap:6px;align-items:center;margin:16px 0 4px;font-size:14px;color:var(--ink-2);flex-wrap:wrap}
 .stack span{padding:4px 10px;border-radius:8px;background:var(--surface-2);font-weight:700;color:var(--ink)}
@@ -268,7 +268,7 @@ footer p{margin:0 0 .6em}
   .creds,.tracks{grid-template-columns:minmax(0,1fr)}
   .meter-bar{width:70px}.meter .pct-l{display:none}
 }
-@media (max-width:640px){.plan,.plan.n3,.plan.n2,.form2,.who{grid-template-columns:1fr}.mod-head{grid-template-columns:1fr;gap:6px}.mod-num{font-size:44px}.theme-btn .tl{display:none}.brand{font-size:16px;white-space:normal;line-height:1.1}.meter-bar,.meter .pct-l{display:none}.top-in{gap:10px}.report{padding:22px 18px}.report .kv{grid-template-columns:1fr}.report .rp-terms{grid-template-columns:1fr}.pbar{grid-template-columns:1fr auto}.pbar .tr{grid-column:1/-1;grid-row:2}}
+@media (max-width:640px){.plan,.plan.n3,.plan.n2,.form2,.who{grid-template-columns:1fr}.mod-head{grid-template-columns:1fr;gap:6px}.mod-num{font-size:44px}.theme-btn{padding:6px 8px}.theme-btn .tl{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}.brand{font-size:16px;white-space:normal;line-height:1.1}.meter-bar,.meter .pct-l{display:none}.top-in{gap:10px}.report{padding:22px 18px}.report .kv{grid-template-columns:1fr}.report .rp-terms{grid-template-columns:1fr}.pbar{grid-template-columns:1fr auto}.pbar .tr{grid-column:1/-1;grid-row:2}}
 
 @media print{
   @page{margin:.6in}
@@ -287,7 +287,7 @@ footer p{margin:0 0 .6em}
   <div class="top-in">
     <a class="brand" href="#top"><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>Art and Design Pathway Planner</a>
     <div class="meter" aria-label="Plan progress"><span class="pct-l">Plan</span><div class="meter-bar"><span id="meterFill"></span></div><span id="meterPct">0%</span></div>
-    <button class="theme-btn" id="themeBtn" aria-pressed="false"><span class="knob" aria-hidden="true"></span><span class="tl">Dark mode</span></button>
+    <button class="theme-btn" id="themeBtn"><span class="knob" aria-hidden="true"></span><span class="tl">Dark mode</span></button>
   </div>
 </header>
 
@@ -363,7 +363,7 @@ footer p{margin:0 0 .6em}
     <div class="creds" id="credGrid"></div>
     <p class="plinks" id="credLinks"></p>
     <div class="stack" id="credStack" aria-hidden="true">How they stack: <span>Fundamentals Certificate</span>inside<span>Professional Certificate</span>inside<span>Digital Art/Design A.A.S.</span></div>
-    <h3 class="block-h" id="planH">Your classes by semester<small>Check off classes you’ve already passed. Badges show which credentials each class counts toward.</small></h3>
+    <h3 class="block-h" id="planH">Your classes by semester<small>Check off classes you’ve already passed. If you plan more than one credential, badges show which ones each class counts toward.</small></h3>
     <div id="planBox"></div>
     <div class="prog-bars" id="credBars"></div>
     <div class="callout" id="regNote"><strong>Before you register:</strong> this is a suggested sequence built around the classes that usually run in only one term. The schedule can change with enrollment, so check the class search and confirm with your advisor each semester.<span id="partNote"></span></div>
@@ -730,7 +730,7 @@ const inMyInds=id=>S.industries.some(i=>{const x=indById(i);return x&&x.roles.in
 
 /* theme */
 const root=document.documentElement,tb=$('#themeBtn');
-function setTheme(t){root.dataset.theme=t;tb.setAttribute('aria-pressed',t==='dark');$('.tl',tb).textContent=t==='dark'?'Light mode':'Dark mode';store.set('adpp-theme',t);}
+function setTheme(t){root.dataset.theme=t;$('.tl',tb).textContent=t==='dark'?'Light mode':'Dark mode';store.set('adpp-theme',t);}
 setTheme(store.get('adpp-theme','light'));
 tb.onclick=()=>setTheme(root.dataset.theme==='dark'?'light':'dark');
 
@@ -841,7 +841,7 @@ function renderTrack(){
   $$('#trackGrid .pick').forEach(b=>b.onclick=()=>{setTrack(b.dataset.t);changed();});
   $('#trackStatus').innerHTML=S.track||otherProgs().length?`<b>${esc(trackName()||otherProgs()[0].name)}</b> <span class="pill ok">Ready</span>`:'Choose a track <span class="pill">Not started</span>';
   const note=$('#trackNote');
-  const txt={dad:'<strong>Digital Art/Design:</strong> start with the Fundamentals Certificate (no experience needed), continue to the Professional Certificate, and finish the A.A.S. All three use the same class order, so you can stop at any credential with nothing wasted.',
+  const txt={dad:'<strong>Digital Art/Design:</strong> start with the Fundamentals Certificate (no experience needed), continue to the Professional Certificate, and finish the A.A.S. Every class in one counts toward the next, so you can stop at any credential with nothing wasted.',
    afa:'<strong>A.F.A. in Art:</strong> transfer admission to art programs is competitive, and most schools review a portfolio. The A.F.A. does not complete the statewide general education core, so expect more general education at your transfer school.',
    aa:'<strong>A.A. for Art Education or Art Therapy:</strong> this degree completes the statewide general education core and leaves room for art plus education or psychology classes. Art teachers need a bachelor’s degree and an Illinois teaching license. Art therapists need a bachelor’s degree and then a master’s in art therapy; graduate programs ask for studio art and about 12 credits of psychology, including developmental and abnormal psychology.',
    cd:'<strong>Career development:</strong> credit classes and certificates can count toward a degree later. Non-credit training is quicker to start but doesn’t earn college credit. Choose your options in section 4.'}[S.track];

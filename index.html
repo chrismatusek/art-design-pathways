@@ -1012,14 +1012,14 @@ function renderRoles(){
   const short=!one&&!q&&!roleMine&&!roleSocial&&!roleStage;
   $('#roleGrid').innerHTML=(list.length?Object.entries(PATHS).map(([k,v])=>{const L=list.filter(r=>one?one===k:pathOf(r)===k);if(!L.length)return'';
     const cut=short&&!openPaths.has(k)&&L.length>FIRST+1?L.filter((r,i)=>i<FIRST||S.roles.includes(r.id)):L;
-    return`<h3 class="path-h">${esc(v.n)}<small>Official name: ${esc(v.cl)} cluster, ${esc(v.sub)} sub-cluster. ${L.length} career${L.length>1?'s':''}.</small></h3>${v.mv?`<p class="mv"><b>At Moraine Valley:</b> ${v.mv}</p>`:''}<div class="grid">${cut.map(r=>roleCard(r,k)).join('')}</div>${cut.length<L.length?`<p class="plinks"><button class="btn ghost small" data-open="${k}">Show ${L.length-cut.length} more in ${esc(v.n)}</button></p>`:''}`;}).join(''):`<div class="empty">No careers match. Clear the search or change the filters.</div>`)+
-    (hid?`<p class="plinks">${hid} more career${hid>1?'s are':' is'} hidden because ${hid>1?'they aren’t':'it isn’t'} common in your industries. <button class="btn ghost small" id="roleAll">Show all careers</button></p>`:'');
+    return`<h3 class="path-h">${esc(v.n)}<small>Official name: ${esc(v.cl)} cluster, ${esc(v.sub)} sub-cluster. ${L.length} career${L.length>1?'s':''}.</small></h3>${v.mv?`<p class="mv"><b>At Moraine Valley:</b> ${v.mv}</p>`:''}<div class="grid">${cut.map(r=>roleCard(r,k)).join('')}</div>${cut.length<L.length?`<p class="plinks"><button class="btn ghost small" data-open="${k}">Show ${L.length-cut.length} more in ${esc(v.n)}</button></p>`:''}`;}).join(''):hid?`<div class="empty">${hid>1?`These ${hid} careers aren’t`:'This career isn’t'} common in the industries you chose, but you can still pick ${hid>1?'them':'it'}. <button class="btn ghost small" id="roleAll">${hid>1?`Show all ${hid}`:'Show it'}</button></div>`:`<div class="empty">No careers match. Clear the search or change the filters.</div>`)+
+    (hid&&list.length?`<p class="plinks">${hid} more career${hid>1?'s are':' is'} hidden because ${hid>1?'they aren’t':'it isn’t'} common in your industries. <button class="btn ghost small" id="roleAll">Show all careers</button></p>`:'');
   $('#roleCount').textContent=`${list.length} of ${ROLES.length} careers match.`;
   $$('#roleGrid [data-open]').forEach(b=>b.onclick=()=>{const k=b.dataset.open,had=new Set($$('#roleGrid .pick').map(x=>x.dataset.id));openPaths.add(k);renderRoles();const e=$$('#roleGrid .pick').find(x=>!had.has(x.dataset.id));if(e)e.focus({preventScroll:true});});
   $$('#roleGrid .pick').forEach(b=>b.onclick=()=>{const id=b.dataset.id;
     if(!S.roles.includes(id)&&S.roles.length>=8){toast('You’ve picked 8. Remove one to add another.');return;}
     toggle(S.roles,id);changed();});
-  if($('#roleAll'))$('#roleAll').onclick=()=>{roleInd=false;renderRoleFilters();renderRoles();};
+  if($('#roleAll'))$('#roleAll').onclick=()=>{const had=new Set($$('#roleGrid .pick').map(x=>x.dataset.id));roleInd=false;renderRoleFilters();renderRoles();const e=$$('#roleGrid .pick').find(x=>!had.has(x.dataset.id));if(e)e.focus({preventScroll:true});};
   const n=S.roles.length;
   $('#roleStatus').innerHTML=`<b>${n}</b> of 3 to 8 careers selected <span class="pill ${n>=3?'ok':''}">${n<3?`Pick ${3-n} more`:n===8?'Maximum reached':'Ready'}</span>`;}
 
